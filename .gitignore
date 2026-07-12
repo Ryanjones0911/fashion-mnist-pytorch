@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+
+# Downloaded datasets and generated model artifacts
+data/
+*.pt
+*.pth
+*.ckpt
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebook checkpoints, coverage, and local environment files
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
