@@ -10,6 +10,8 @@ from torch.utils.data import DataLoader
 import os
 
 
+# Load FashionMNIST and convert each image to a float tensor in the [0, 1] range.
+# Labels are represented as one-hot vectors for the ten clothing categories.
 training_data = datasets.FashionMNIST(
     root="data",
     train=True,
@@ -43,6 +45,8 @@ labels_map = {
     8: "Bag",
     9: "Ankle Boot",
 }
+
+# Optional sanity check: display a random grid of training examples.
 # figure = plt.figure(figsize=(8, 8))
 # cols, rows = 3, 3
 # for i in range(1, cols * rows + 1):
@@ -55,9 +59,11 @@ labels_map = {
 # plt.show()
 
 
+# Batch and shuffle both splits for iteration during training and evaluation.
 train_dataloader = DataLoader(training_data, batch_size=64, shuffle=True)
 test_dataloader = DataLoader(test_data, batch_size=64, shuffle=True)
 
+# Optional sanity check: inspect the shapes and contents of a single batch.
 # train_features, train_labels = next(iter(train_dataloader))
 # print(f"Feature batch shape:  {train_features.size()}")
 # print(f"Labels batch shape: {train_labels.size()}")
@@ -68,6 +74,7 @@ test_dataloader = DataLoader(test_data, batch_size=64, shuffle=True)
 # print(f"Label: {label}")
 
 
+# Prefer an available hardware accelerator, falling back to the CPU.
 device = (
     torch.accelerator.current_accelerator().type
     if torch.accelerator.is_available()
@@ -76,6 +83,8 @@ device = (
 print(f"Using {device} device")
 
 
+# A simple fully connected classifier: flatten each 28x28 image, process it
+# through two hidden layers, and produce one raw score (logit) per class.
 class NeuralNetwork(nn.Module):
     def __init__(self):
         super().__init__()
@@ -95,4 +104,11 @@ class NeuralNetwork(nn.Module):
 
 
 model = NeuralNetwork().to(device)
-print(model)
+# print(model)
+
+
+X = torch.rand(1, 28, 28, device=device)
+logits = model(X)
+pred_probab = nn.Softmax(dim=1)(logits)
+y_pred = pred_probab.argmax(1)
+print(f"Predicted class: {y_pred}")
